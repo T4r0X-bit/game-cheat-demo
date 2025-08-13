@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ゲームデモ</title>
+<style>
+  #score { font-size: 2em; margin: 20px; }
+  button { font-size: 1.2em; margin: 10px; }
+</style>
+</head>
+<body>
+
+<div id="score">スコア: 0</div>
+<button id="add">+1000</button>
+<button id="reset">リセット</button>
+
+<script>
+let score = 0;
+const scoreDisplay = document.getElementById('score');
+const addBtn = document.getElementById('add');
+const resetBtn = document.getElementById('reset');
+
+function updateScore() {
+    scoreDisplay.textContent = `スコア: ${score}`;
+}
+
+addBtn.addEventListener('click', () => {
+    score += 1000; // 好きな数値に変更可能
+    updateScore();
+});
+
+resetBtn.addEventListener('click', () => {
+    score = 0;
+    updateScore();
+});
+
+updateScore();
+</script>
+
+</body>
+</html>
